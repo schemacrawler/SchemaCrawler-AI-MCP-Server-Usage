@@ -8,7 +8,7 @@
 
 **Title:** Show database server information
 
-Start here. Provides database environment and server configuration metadata, including engine type and version, collation, encoding, parameters, capabilities, and platform details. Also reports database identity, including alias, product, and server fingerprint. May also list the most used terms in object names, to help build name patterns for `list` and `list_members_of_tables`.
+Provides database environment and server configuration metadata, including engine type and version, collation, encoding, parameters, capabilities, and platform details. Also reports database identity, including alias, product, and server fingerprint.
 
 - **Idempotent:** Yes
 - **Requires live connection:** No
@@ -105,7 +105,7 @@ Analyzes and validates database schema structure and design. Detects missing or 
 
 **Title:** List database objects
 
-Makes an inventory of database schema objects such as tables, views, stored procedures, functions, sequences, synonyms, and more. This is an essential starting point for database exploration, database asset management, and schema analysis. The tool supports object type filtering and pattern-based searching. Use `list_members_of_tables` instead when you need columns, indexes, foreign keys, or triggers belonging to one or more tables. Use `about_database` to see the most used terms in object names, which help build name patterns. Returns JSON data.
+Makes an inventory of database schema objects such as tables, views, stored procedures, functions, sequences, synonyms, and more. This is an essential starting point for database exploration, database asset management, and schema analysis. The tool supports object type filtering and pattern-based searching. Use `list_members_of_tables` instead when you need columns, indexes, foreign keys, or triggers belonging to one or more tables. Returns JSON data.
 
 - **Idempotent:** Yes
 - **Requires live connection:** No
@@ -119,7 +119,7 @@ Makes an inventory of database schema objects such as tables, views, stored proc
 
 **Title:** List members of one or more tables
 
-Lists members belonging to one or more database tables across the schema, including columns, indexes, foreign keys, and triggers. Use this tool when you need members belonging to one or more tables, not when you need to discover tables or other schema objects; use `list` for that. Supports regular expression based table and member name filtering. For complete physical table details, use `describe_tables`. Use `about_database` to see the most used terms in object names, which help build name patterns. Returns JSON data.
+Lists members belonging to one or more database tables across the schema, including columns, indexes, foreign keys, and triggers. Use this tool when you need members belonging to one or more tables, not when you need to discover tables or other schema objects; use `list` for that. Supports regular expression based table and member name filtering. For complete physical table details, use `describe_tables`. Returns JSON data.
 
 - **Idempotent:** Yes
 - **Requires live connection:** No
