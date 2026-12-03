@@ -43,4 +43,4 @@ Provide real credentials through a secret-management mechanism or a local `.env`
 | `SCHCRWLR_EXCLUDE_TOOLS` | Comma-separated list of MCP tool names to omit from registration. Names are trimmed, case-sensitive, and deduplicated; empty entries are ignored. Blank or unset excludes no tools. |
 | `SCHCRWLR_LOG_LEVEL` | Java logging level. Defaults to `INFO`; values are uppercased before parsing, and blank or invalid values use `INFO`. Java logging names such as `SEVERE`, `WARNING`, `INFO`, `CONFIG`, `FINE`, `FINER`, `FINEST`, `ALL`, and `OFF`, as well as numeric levels, are supported. Surrounding whitespace on a nonblank value is not stripped. |
 
-For offline catalog setup, see [Offline Use](offline-use.md). For complete Docker Compose examples, see the sample `schemacrawler-mcpserver-*.yaml` files in this repository.
+For offline catalog setup, see [Offline Use](offline-use.md). For complete Docker Compose examples, see the sample `schemacrawler-mcpserver-*.yaml` files in the [docker-compose](../docker-compose) folder.

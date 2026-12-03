@@ -16,11 +16,11 @@ The SchemaCawler AI MCP Server is available as a Docker image from [Docker Hub](
 
 1. Pull the latest image for SchemaCrawler AI MCP Server
    ```sh
-   docker compose -f schemacrawler-mcpserver.yaml pull
+   docker compose -f docker-compose/schemacrawler-mcpserver.yaml pull
    ```
 2. Run the SchemaCrawler AI MCP Server
    ```sh
-   docker compose -f schemacrawler-mcpserver.yaml up -d
+   docker compose -f docker-compose/schemacrawler-mcpserver.yaml up -d
    ```
 3. Check server health in a browser [http://localhost:9292/health](http://localhost:9292/health)
 
@@ -43,9 +43,9 @@ The SchemaCawler AI MCP Server is available as a Docker image from [Docker Hub](
 
 1. Stop the SchemaCrawler AI MCP Server
    ```sh
-   docker compose -f schemacrawler-mcpserver.yaml down -t0
+   docker compose -f docker-compose/schemacrawler-mcpserver.yaml down -t0
    ```
-2. Configure a connection to your database in the `schemacrawler-mcpserver.yaml` file, and follow the steps above again. See the [environment variables guide](environment-variables.md) for all database connection and MCP server settings.
+2. Configure a connection to your database in the `docker-compose/schemacrawler-mcpserver.yaml` file, and follow the steps above again. See the [environment variables guide](environment-variables.md) for all database connection and MCP server settings.
 
 ### Identify a database server
 

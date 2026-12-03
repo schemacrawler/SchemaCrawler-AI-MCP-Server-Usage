@@ -32,6 +32,10 @@ This is a bare project that acts as an MCP client for the [SchemaCrawler AI MCP 
 3. Clone this project, and open it in Visual Studio Code
 
 
-## Getting Started
+## What is in this repository
 
-Refer to the [getting started](../docs/getting-started.md) documentation, and more documentation in [docs/](../docs/index.md).
+| Folder | What you will find |
+|---|---|
+| [docs](docs) | The SchemaCrawler AI MCP Server documentation, in Markdown. Start with [getting started](docs/getting-started.md). |
+| [docker-compose](docker-compose) | Docker Compose files to run the SchemaCrawler AI MCP Server against a range of databases. |
+| [docs-builder](docs-builder) | For contributors: the Maven module that generates the tool documentation in `docs`. |
