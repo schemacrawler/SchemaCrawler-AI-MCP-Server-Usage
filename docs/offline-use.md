@@ -35,9 +35,9 @@ You will find the serialized snapshot file on your local disk.
 
 ## Start SchemaCrawler AI MCP Server with the Offline snapshot
 
-Modify the following environmental variables in your "schemacrawler-mcpserver.yaml" Docker Compose file:
+Modify the following environmental variables in your "docker-compose/schemacrawler-mcpserver.yaml" Docker Compose file:
 
 - `SCHCRWLR_SERVER` to `offline`
 - `SCHCRWLR_OFFLINE_DATABASE` to `share/sc.ser`
 
-Run `docker compose -f schemacrawler-mcpserver.yaml up -d` but make sure that the "sc.ser" file is in the same working directory that you run the Docker command from.
+Run `docker compose -f schemacrawler-mcpserver.yaml up -d` from the "docker-compose" folder, and make sure that the "sc.ser" file is in that folder.
