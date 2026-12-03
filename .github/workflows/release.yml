@@ -1,0 +1,96 @@
+name: Create Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Required to push the generated tools reference and create the release
+    steps:
+
+# VALIDATE TAGS
+    - id: validate-semver
+      name: Validate tag against semantic versioning
+      shell: bash
+      run: |
+        SEMVER_PATTERN="^refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
+        if [[ ! $GITHUB_REF =~ $SEMVER_PATTERN ]]
+          then
+            echo "Tag $GITHUB_REF does not follow semantic versioning"
+            exit 1
+          fi
+
+# CHECK OUT MAIN, SINCE A TAG RUN STARTS DETACHED AT THE TAG
+    - id: checkout
+      name: Check out main
+      uses: actions/checkout@v7
+      with:
+        ref: main
+
+# SETUP BUILD ENVIRONMENT
+    - id: prepare-maven-build
+      name: Prepare Maven build
+      uses: sualeh/prepare-maven-build@v1.8.2
+      with:
+        java-version: 25
+
+# BUILD DEPENDENCIES
+    # SchemaCrawler-Core is not built here; it is resolved from Maven Central
+    - id: build-schemacrawler-ai
+      name: Build SchemaCrawler-AI
+      uses: sualeh/build-maven-dependency@v1.0.9
+      with:
+        repository: schemacrawler/SchemaCrawler-AI
+        artifact: us.fatehi:schemacrawler-ai-mcpserver:18.0.4-1
+
+# GENERATE THE TOOLS REFERENCE
+    - id: generate-tools-reference
+      name: Test docs builder and generate the tools reference
+      shell: bash
+      run: |
+        # Generate docs/tools.md
+        mvn \
+          --no-transfer-progress \
+          --batch-mode \
+          -f docs-builder/pom.xml \
+          clean test exec:java
+
+# PUBLISH THE TOOLS REFERENCE
+    - id: publish-tools-reference
+      name: Commit the tools reference if it changed
+      shell: bash
+      run: |
+        # Commit docs/tools.md only if it is new or changed
+        set -euo pipefail
+        if [ -z "$(git status --porcelain -- docs/tools.md)" ]
+          then
+            echo "docs/tools.md is unchanged, so there is nothing to commit"
+            exit 0
+          fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add docs/tools.md
+        git commit -m "Update tools reference for ${GITHUB_REF_NAME}"
+        git push origin HEAD:main
+
+# CREATE GITHUB RELEASE
+    - id: create-release
+      name: Create GitHub release
+      uses: softprops/action-gh-release@v3
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        name: ${{ github.ref_name }}
+        draft: false
+        prerelease: false
+        body: |
+          SchemaCrawler AI MCP Server Usage ${{ github.ref_name }} release at last commit ${{ github.sha }}
+        generate_release_notes: true
