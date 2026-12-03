@@ -45,22 +45,75 @@ jobs:
 
 # BUILD DEPENDENCIES
     # SchemaCrawler-Core is not built here; it is resolved from Maven Central
-    - id: build-schemacrawler-ai
-      name: Build SchemaCrawler-AI
-      uses: sualeh/build-maven-dependency@v1.0.9
+    # SchemaCrawler-AI is built from its last released tag, not from its default branch
+    - id: find-schemacrawler-ai-release
+      name: Find the last SchemaCrawler-AI release
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        # Resolve the latest published (non-draft, non-prerelease) release tag
+        set -euo pipefail
+        AI_TAG="$(gh api repos/schemacrawler/SchemaCrawler-AI/releases/latest --jq .tag_name)"
+        if [[ ! $AI_TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9]+)?$ ]]
+          then
+            echo "SchemaCrawler-AI release tag '$AI_TAG' is not a version tag"
+            exit 1
+          fi
+        echo "Building SchemaCrawler-AI $AI_TAG"
+        echo "ai_tag=${AI_TAG}" >> "$GITHUB_OUTPUT"
+        echo "ai_version=${AI_TAG#v}" >> "$GITHUB_OUTPUT"
+    - id: checkout-schemacrawler-ai
+      name: Check out SchemaCrawler-AI at the release tag
+      uses: actions/checkout@v7
       with:
         repository: schemacrawler/SchemaCrawler-AI
-        artifact: us.fatehi:schemacrawler-ai-mcpserver:18.0.4-1
+        ref: ${{ steps.find-schemacrawler-ai-release.outputs.ai_tag }}
+        path: target/dependency/schemacrawler/SchemaCrawler-AI
+        fetch-depth: 1
+    - id: build-schemacrawler-ai
+      name: Build and install SchemaCrawler-AI
+      shell: bash
+      working-directory: target/dependency/schemacrawler/SchemaCrawler-AI
+      run: |
+        # Run Apache Maven build
+        mvn \
+          --no-transfer-progress \
+          --batch-mode \
+          -DskipTests=true \
+          -Dmaven.javadoc.skip=true \
+          clean install
+    - id: verify-schemacrawler-ai
+      name: Verify the installed SchemaCrawler-AI artifacts
+      shell: bash
+      env:
+        AI_VERSION: ${{ steps.find-schemacrawler-ai-release.outputs.ai_version }}
+      run: |
+        # Verify that the jars the docs builder needs are in the local Maven repository
+        set -euo pipefail
+        for ARTIFACT in schemacrawler-ai-core schemacrawler-ai-mcpserver
+          do
+            JAR="$HOME/.m2/repository/us/fatehi/$ARTIFACT/$AI_VERSION/$ARTIFACT-$AI_VERSION.jar"
+            if [ ! -f "$JAR" ]
+              then
+                echo "Missing $JAR"
+                exit 1
+              fi
+            echo "Found $JAR"
+          done
 
 # GENERATE THE TOOLS REFERENCE
     - id: generate-tools-reference
       name: Test docs builder and generate the tools reference
       shell: bash
+      env:
+        AI_VERSION: ${{ steps.find-schemacrawler-ai-release.outputs.ai_version }}
       run: |
         # Generate docs/tools.md
         mvn \
           --no-transfer-progress \
           --batch-mode \
+          -Dschemacrawler-ai.version="$AI_VERSION" \
           -f docs-builder/pom.xml \
           clean test exec:java
 
