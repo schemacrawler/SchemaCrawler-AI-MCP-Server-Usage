@@ -8,11 +8,11 @@
   <parent>
     <groupId>us.fatehi</groupId>
     <artifactId>schemacrawler-parent</artifactId>
-    <version>18.0.4</version>
+    <version>18.0.5</version>
     <relativePath />
   </parent>
   <artifactId>schemacrawler-ai-mcpserver-docs-builder</artifactId>
-  <version>18.0.4-1</version>
+  <version>18.0.5-1</version>
   <packaging>jar</packaging>
 
   <name>SchemaCrawler AI MCP Server - Docs Builder</name>
@@ -21,7 +21,7 @@
   <properties>
     <java.version>21</java.version>
     <!-- Version of the released SchemaCrawler-AI jars to document; the release workflow overrides it -->
-    <schemacrawler-ai.version>18.0.4-1</schemacrawler-ai.version>
+    <schemacrawler-ai.version>18.0.5-1</schemacrawler-ai.version>
     <skip.signing.artifacts>true</skip.signing.artifacts>
   </properties>
 
@@ -30,7 +30,7 @@
       <dependency>
         <groupId>us.fatehi</groupId>
         <artifactId>schemacrawler-library-bom</artifactId>
-        <version>18.0.4</version>
+        <version>18.0.5</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
