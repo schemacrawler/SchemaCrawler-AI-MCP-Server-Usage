@@ -38,6 +38,9 @@ You will find the serialized snapshot file on your local disk.
 Modify the following environmental variables in your "docker-compose/schemacrawler-mcpserver.yaml" Docker Compose file:
 
 - `SCHCRWLR_SERVER` to `offline`
+- `SCHCRWLR_DATABASE` to `share/sc.ser`
 - `SCHCRWLR_OFFLINE_DATABASE` to `share/sc.ser`
+
+Both path settings are needed: `SCHCRWLR_OFFLINE_DATABASE` selects the snapshot for catalog loading, while `SCHCRWLR_DATABASE` configures the offline connection used by operational tools. Without `SCHCRWLR_DATABASE`, the offline connection tries to read the container's working directory (`/home/schcrwlr`) as a snapshot and startup fails. Tools that require a live database connection cannot execute SQL against a snapshot.
 
 Run `docker compose -f schemacrawler-mcpserver.yaml up -d` from the "docker-compose" folder, and make sure that the "sc.ser" file is in that folder.

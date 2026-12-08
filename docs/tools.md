@@ -55,7 +55,7 @@ Generates detailed documentation for database tables and views, including column
 | Parameter | Type | Required | Description | Allowed values |
 |-----------|------|----------|-------------|----------------|
 | `table_name` | string | No | Name of database table or view to describe. May be specified as a regular expression, matching the fully qualified table name (including the schema). Try not to match all tables, but instead use a regular expression to match a subset or match a single table, since otherwise results may be large. |  |
-| `description_scope` | array of string | No | Indicates what details of the database table or view to return - columns, primary key, foreign keys, indexes, triggers, attributes, and table definition. Also returns which objects reference a given table as "used by objects". Columns, primary keys, foreign key references to other tables, and remarks or comments are always returned by default. The other details can be requested. The results could be large. |  |
+| `description_scope` | array of string | No | Indicates what details of the database table or view to return - columns, primary key, foreign keys, indexes, triggers, attributes, terms, and table definition. Also returns which objects reference a given table as "used by objects". Terms are the most widely used words in the names of the table and the objects it contains, with the number of objects in the database that use each word, and are only returned when the database's vocabulary of terms can be trusted. Columns, primary keys, foreign key references to other tables, and remarks or comments are always returned by default. The other details can be requested. The results could be large. |  |
 
 ### `detect_clusters`
 
