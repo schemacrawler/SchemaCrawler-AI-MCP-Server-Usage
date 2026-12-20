@@ -8,7 +8,7 @@
 
 **Title:** Show database server information
 
-Provides database environment and server configuration metadata, including engine type and version, collation, encoding, parameters, capabilities, and platform details. Also reports database identity, including alias, product, and server fingerprint.
+Start here. Provides database environment and server configuration metadata, including engine type and version, collation, encoding, parameters, capabilities, and platform details. Also reports database identity, including alias, product, and server fingerprint. May also list the most used terms in object names, to help build name patterns for `list` and `list_members_of_tables`.
 
 - **Idempotent:** Yes
 - **Requires live connection:** No
@@ -55,7 +55,7 @@ Generates detailed documentation for database tables and views, including column
 | Parameter | Type | Required | Description | Allowed values |
 |-----------|------|----------|-------------|----------------|
 | `table_name` | string | No | Name of database table or view to describe. May be specified as a regular expression, matching the fully qualified table name (including the schema). Try not to match all tables, but instead use a regular expression to match a subset or match a single table, since otherwise results may be large. |  |
-| `description_scope` | array of string | No | Indicates what details of the database table or view to return - columns, primary key, foreign keys, indexes, triggers, attributes, terms, and table definition. Also returns which objects reference a given table as "used by objects". Terms are the most widely used words in the names of the table and the objects it contains, with the number of objects in the database that use each word, and are only returned when the database's vocabulary of terms can be trusted. Columns, primary keys, foreign key references to other tables, and remarks or comments are always returned by default. The other details can be requested. The results could be large. |  |
+| `description_scope` | array of string | No | Indicates what details of the database table or view to return - columns, primary key, foreign keys, indexes, triggers, attributes, terms, and table definition. Also returns which objects reference a given table as "used by objects". Terms are the most widely used words in the names of the table and the objects it contains, with the number of objects in the database that use each word. Columns, primary keys, foreign key references to other tables, and remarks or comments are always returned by default. The other details can be requested. The results could be large. |  |
 
 ### `detect_clusters`
 
@@ -105,7 +105,7 @@ Analyzes and validates database schema structure and design. Detects missing or 
 
 **Title:** List database objects
 
-Makes an inventory of database schema objects such as tables, views, stored procedures, functions, sequences, synonyms, and more. This is an essential starting point for database exploration, database asset management, and schema analysis. The tool supports object type filtering and pattern-based searching. Use `list_members_of_tables` instead when you need columns, indexes, foreign keys, or triggers belonging to one or more tables. Returns JSON data.
+Makes an inventory of database schema objects such as tables, views, stored procedures, functions, sequences, synonyms, and more. This is an essential starting point for database exploration, database asset management, and schema analysis. The tool supports object type filtering and pattern-based searching. Use `list_members_of_tables` instead when you need columns, indexes, foreign keys, or triggers belonging to one or more tables. Use `about_database` to see the most used terms in object names, which help build name patterns. Returns JSON data.
 
 - **Idempotent:** Yes
 - **Requires live connection:** No
@@ -119,7 +119,7 @@ Makes an inventory of database schema objects such as tables, views, stored proc
 
 **Title:** List members of one or more tables
 
-Lists members belonging to one or more database tables across the schema, including columns, indexes, foreign keys, and triggers. Use this tool when you need members belonging to one or more tables, not when you need to discover tables or other schema objects; use `list` for that. Supports regular expression based table and member name filtering. For complete physical table details, use `describe_tables`. Returns JSON data.
+Lists members belonging to one or more database tables across the schema, including columns, indexes, foreign keys, and triggers. Use this tool when you need members belonging to one or more tables, not when you need to discover tables or other schema objects; use `list` for that. Supports regular expression based table and member name filtering. For complete physical table details, use `describe_tables`. Use `about_database` to see the most used terms in object names, which help build name patterns. Returns JSON data.
 
 - **Idempotent:** Yes
 - **Requires live connection:** No
