@@ -9,10 +9,10 @@ Set either a nonblank JDBC URL or `SCHCRWLR_SERVER` with any needed connection f
 | Environment variable | Purpose and behavior |
 | --- | --- |
 | `SCHCRWLR_JDBC_URL` | Full JDBC URL. Surrounding whitespace is removed. If blank or unset, the server-and-fields form is used. A URL may contain credentials, so prefer separate credential variables when possible. |
-| `SCHCRWLR_SERVER` | SchemaCrawler database connector identifier, such as `postgresql`, `mysql`, or `sqlite`. Trimmed before use. A matching connector and JDBC driver must be available. |
+| `SCHCRWLR_SERVER` | SchemaCrawler database connector identifier, such as `postgresql`, `mysql`, or `sqlite`. Trimmed before use. A matching connector and JDBC driver must be available. Use `offline` to load the catalog from a serialized snapshot, with `SCHCRWLR_DATABASE` set to the snapshot path. |
 | `SCHCRWLR_HOST` | Database host. Trimmed; a blank value leaves the connector's host default in effect. |
 | `SCHCRWLR_PORT` | Database port. A trimmed decimal integer from 1024 through 65535 is used; blank, malformed, or out-of-range values leave the connector's default port in effect. |
-| `SCHCRWLR_DATABASE` | Database name or connector-specific database value. Trimmed; a blank value leaves the connector's default in effect. |
+| `SCHCRWLR_DATABASE` | Database name or connector-specific database value. Trimmed; a blank value leaves the connector's default in effect. With `SCHCRWLR_SERVER` set to `offline`, this is the path to the serialized snapshot, and it is required. |
 | `SCHCRWLR_DATABASE_USER` | Database username. Trimmed; unset or blank supplies an empty username. |
 | `SCHCRWLR_DATABASE_PASSWORD` | Database password. Preserved exactly, including whitespace; unset supplies `null`, while explicitly empty supplies an empty password. Treat it as a secret. |
 
@@ -35,7 +35,6 @@ Provide real credentials through a secret-management mechanism or a local `.env`
 | Environment variable | Purpose and behavior |
 | --- | --- |
 | `SCHCRWLR_INFO_LEVEL` | Amount of schema metadata to retrieve: `minimum`, `standard`, `detailed`, or `maximum`. Defaults to `standard`; unset or unrecognized values also use `standard`. Values are case-sensitive. |
-| `SCHCRWLR_OFFLINE_DATABASE` | Path to a serialized offline catalog snapshot. Blank or unset loads the catalog online. When set, catalog loading uses this snapshot; some operational tools may still need a live database connection. |
 | `SCHCRWLR_ADDITIONAL_CONFIG` | Additional SchemaCrawler configuration encoded as a JSON object. Blank or unset gives empty additional configuration. Invalid or non-convertible JSON logs a warning and falls back to empty configuration. Do not include secrets. |
 | `SCHCRWLR_DATABASE_ALIAS` | Optional trimmed database identity included in MCP instructions and tool results. Blank or unset leaves the alias unset. |
 | `SCHCRWLR_DATABASE_DESCRIPTION` | Optional trimmed database description included in MCP instructions and the `about_database` response. Blank or unset leaves the description empty. |

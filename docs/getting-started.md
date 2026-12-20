@@ -1,6 +1,6 @@
 # Getting Started With the SchemaCrawler AI MCP Server
 
-The SchemaCawler AI MCP Server is available as a Docker image from [Docker Hub](https://hub.docker.com/mcp/server/schemacrawler-ai/overview).
+The SchemaCawler AI MCP Server is available as a Docker image from [Docker Hub](https://hub.docker.com/r/schemacrawler/schemacrawler-ai).
 
 ## Prerequisites
 
